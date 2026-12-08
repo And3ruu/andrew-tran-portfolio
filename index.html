@@ -88,6 +88,7 @@ body{margin:0;height:100%;background:var(--desk);font-family:Tahoma,"MS Sans Ser
 .card p{margin:.4em 0}.card ul{margin:.3em 0 .3em 1.2em;padding:0}
 .card a{color:var(--link)}
 .note{font-size:.85em;font-style:italic;color:#333}
+.pdf{display:block;width:100%;height:40em;border:2px solid #000080;background:#fff}
 .hit{display:inline-block;background:#ff0;color:#000;padding:0 .3em;font:bold .75em Arial,sans-serif;vertical-align:middle;margin-left:.3em;border:1px solid #000}
 .cur{position:absolute;right:12%;top:50%;width:1.4em;pointer-events:none}
 .status{display:flex;gap:.2em;padding:.2em .3em;font-size:.85em}
@@ -175,7 +176,7 @@ body{margin:0;height:100%;background:var(--desk);font-family:Tahoma,"MS Sans Ser
     </div>
     <div class="addr">
       <span>Addr<u>e</u>ss:</span>
-      <div class="field"><svg class="ie" viewBox="0 0 46 46"><use href="#ie16"/></svg><span id="url">http://andrewwwtrann.com/</span>
+      <div class="field"><svg class="ie" viewBox="0 0 46 46"><use href="#ie16"/></svg><span id="url">http://www.andrewwwtrann.com/</span>
         <svg class="dd" viewBox="0 0 16 16"><rect width="16" height="16" fill="#c0c0c0"/><path d="M4 6h8l-4 4z"/></svg></div>
       <button class="go" id="tGo"><svg width="22" height="22" viewBox="0 0 32 32"><use href="#globe"/></svg> Go</button>
     </div>
@@ -185,7 +186,7 @@ body{margin:0;height:100%;background:var(--desk);font-family:Tahoma,"MS Sans Ser
 </div>
 
 <div class="start" id="startMenu">
-  <button data-go="home">Home</button><button data-go="about">About</button><button data-go="resume">Resume</button><button data-go="projects">Projects</button>
+  <button data-go="home">Home</button><button data-go="about">About</button><button data-go="resume">Resume</button><button data-go="projects">Projects</button><button data-go="contact">Contact</button>
 </div>
 <div class="task">
   <button class="sbtn" id="start"><svg width="21" height="21" viewBox="0 0 46 46"><use href="#flag"/></svg>Start</button>
@@ -197,17 +198,18 @@ body{margin:0;height:100%;background:var(--desk);font-family:Tahoma,"MS Sans Ser
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var NAV='<div class="nav"><a data-go="about">About</a><i>|</i><a data-go="resume">Resume</a><i>|</i><a data-go="projects">Projects</a></div>';
+var NAV='<div class="nav"><a data-go="about">About</a><i>|</i><a data-go="resume">Resume</a><i>|</i><a data-go="projects">Projects</a><i>|</i><a data-go="contact">Contact</a></div>';
 function wrap(h){return '<div class="page"><div class="mini"><p class="n"><a data-go="home" style="color:inherit;text-decoration:none;cursor:pointer">Andrew Tran</a></p>'+NAV+'</div><div class="card">'+h+'</div></div>'}
 var P={
 home:{u:'',h:'<div class="home"><h1 class="name">Andrew Tran</h1><svg class="swoosh" viewBox="0 0 600 60" preserveAspectRatio="none"><path d="M4 48C60 20 180 8 320 10c110 2 200 10 276 18-90-6-190-6-290 2C190 40 90 58 4 48z" fill="#7b68ee"/></svg>'+NAV+'</div>'},
-about:{u:'about.html',h:wrap('<h2>About Me</h2><p>Hi, I’m Andrew Tran. I like finding the story hiding inside a messy spreadsheet, and I’m studying information science with a focus on working with data.</p><p>I enjoy taking data from several places, such as CSV files, web APIs and HTML tables, cleaning it up and asking whether the numbers really say what we assume they do.</p><h3>What I work with</h3><ul><li>Python, pandas and seaborn</li><li>Pulling data from CSV, JSON APIs and HTML tables</li><li>Cleaning and merging data from different sources</li><li>HTML and CSS (as you can tell from this page)</li></ul><p class="note">Edit this section to add where you study, what you’re into outside of class, and how to reach you.</p>')},
-resume:{u:'resume.html',h:wrap('<h2>Résumé</h2><h3>Education</h3><p>Information Science coursework, including <b>INFO 2201</b> (data analysis in Python).</p><h3>Skills</h3><ul><li><b>Languages:</b> Python, HTML, CSS</li><li><b>Data:</b> pandas, seaborn, regression, data cleaning, merging across sources</li><li><b>Data sources:</b> CSV files, REST APIs (JSON), scraping HTML tables with <code>read_html</code></li></ul><h3>Experience</h3><p>Final project: built a three-source analysis of competitive Pokémon usage (see Projects).</p><p class="note">Placeholder: add jobs, internships, clubs and your contact details here.</p>')},
-projects:{u:'projects.html',h:wrap('<h2>Projects</h2><h3>Does Raw Power Win in Competitive Pokémon? <span class="hit">INFO 2201</span></h3><p><i>December 4, 2026</i></p><p>Players pick teams of six from hundreds of Pokémon, but a small group shows up again and again. I asked whether a Pokémon’s total base stats explain how often it is used in the OU singles tier on Pokémon Showdown.</p><h3>How</h3><ul><li>Cleaned a 150-Pokémon usage CSV in pandas and added total stats and single/dual-type columns.</li><li>Cross-checked stats against PokéAPI (140 of 150 found) and a Pokémon Database HTML table (122 exact name matches).</li><li>Compared usage, stats and types with scatter plots, regression and grouped averages.</li></ul><h3>What I found</h3><ul><li>Usage is very uneven: Great Tusk appears on about 30% of teams, while most Pokémon sit near zero.</li><li>Higher base stats help only a little. Many strong Pokémon go mostly unused.</li><li>Dragon has the highest average stats, but Ground has the highest average usage.</li><li>Water is the most balanced type and Normal the most lopsided, but balance did not predict popularity.</li><li>Dual-type Pokémon average about 537 total stats versus 527 for single-type, a small gap.</li></ul><p>Takeaway: players seem to care more about moves, abilities and team role than raw totals.</p><p><a href="https://claude.ai/artifact/VVS4kSyrpuAffew32FrMbV" target="_blank" rel="noopener">Read the full writeup</a></p>')}
+about:{u:'about.html',h:wrap('<h2>About Me</h2><p>Hi, I’m Andrew Tran. I’m an Information Science student at the University of Colorado Boulder with a minor in Creative Technology and Design. I’m interested in how technology, data, and creativity can come together to solve problems and create meaningful experiences.</p><p>I enjoy working with data, exploring new technologies, and finding ways to make information more useful and accessible. Outside of academics, I’m involved in CU Esports, where I help coordinate and manage competitive teams. This experience has allowed me to develop my leadership, communication, and problem-solving skills while being part of a community I’m passionate about.</p><h3>What I Work With</h3><ul><li>Python, pandas, and data visualization</li><li>Working with CSV files, JSON APIs, and HTML tables</li><li>Data cleaning, organization, and analysis</li><li>HTML and CSS for web design</li><li>Team leadership, operations, and event coordination</li><li>Creative problem-solving and technology</li></ul><p>I’m always looking for opportunities to learn, collaborate, and explore new ways to combine technology and creativity.</p>')},
+resume:{u:'resume.html',h:wrap('<h2>Resume</h2></p><h3>Preview</h3><object class="pdf" data="Andrew_Tran_Resume2026.pdf" type="application/pdf"><p>Your browser can’t show the PDF here. <a href="Andrew_Tran_Resume2026.pdf" target="_blank" rel="noopener">Open my resume (PDF)</a></p></object><p><a href="Andrew_Tran_Resume2026.pdf" target="_blank" rel="noopener">Download my resume (PDF)</a></p>')},
+projects:{u:'projects.html',h:wrap('<h2>Projects</h2><h3>Does Raw Power Win in Competitive Pokémon? <span class="hit">INFO 2201</span></h3><p><i>December 4, 2026</i></p><p>Players pick teams of six from hundreds of Pokémon, but a small group shows up again and again. I asked whether a Pokémon’s total base stats explain how often it is used in the OU singles tier on Pokémon Showdown.</p><h3>How</h3><ul><li>Cleaned a 150-Pokémon usage CSV in pandas and added total stats and single/dual-type columns.</li><li>Cross-checked stats against PokéAPI (140 of 150 found) and a Pokémon Database HTML table (122 exact name matches).</li><li>Compared usage, stats and types with scatter plots, regression and grouped averages.</li></ul><h3>What I found</h3><ul><li>Usage is very uneven: Great Tusk appears on about 30% of teams, while most Pokémon sit near zero.</li><li>Higher base stats help only a little. Many strong Pokémon go mostly unused.</li><li>Dragon has the highest average stats, but Ground has the highest average usage.</li><li>Water is the most balanced type and Normal the most lopsided, but balance did not predict popularity.</li><li>Dual-type Pokémon average about 537 total stats versus 527 for single-type, a small gap.</li></ul><p>Takeaway: players seem to care more about moves, abilities and team role than raw totals.</p><p><a href="INFO 2201 - Final Project Writeup - Andrew Tran.pdf" target="_blank" rel="noopener">Read the full writeup (PDF)</a></p>')},
+contact:{u:'contact.html',h:wrap('<h2>Contact</h2><p>I’d love to hear from you, whether it’s about a project, an opportunity, or just to say hi.</p><ul><li><b>Email:</b> <a href="mailto:andrewwwtrann@gmail.com">Andrewwwtrann@gmail.com</a></li><li><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/andrew-tran-363950303/" target="_blank" rel="noopener">Andrew Tran on LinkedIn</a></li><li><b>Phone:</b> <a href="tel:+9703662871">(970) 366-2871</a></li></ul>')}
 };
 var cur='home',back=[],fwd=[];
 function render(){
-  var p=P[cur];$('page').innerHTML=p.h;$('url').textContent='http://andrewwwtrann.com/'+p.u;
+  var p=P[cur];$('page').innerHTML=p.h;$('url').textContent='http://www.andrewwwtrann.com/'+p.u;
   $('view').scrollTop=0;$('tBack').disabled=!back.length;$('tFwd').disabled=!fwd.length;
   $('stat').textContent='Done';
 }
